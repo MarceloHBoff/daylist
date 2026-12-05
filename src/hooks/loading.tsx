@@ -17,9 +17,11 @@ function LoadingProvider({ children }: ComponentProps) {
   const loader = useCallback(async (func: any) => {
     setShow(true)
 
-    await func()
-
-    setShow(false)
+    try {
+      await func()
+    } finally {
+      setShow(false)
+    }
   }, [])
 
   return (

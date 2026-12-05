@@ -278,6 +278,14 @@ export function useDuplicateTicket() {
   })
 }
 
+export function useReplicateTicket() {
+  const invalidate = useInvalidateTickets()
+  return useMutation({
+    mutationFn: (id: string) => apiPost(`/tickets/replicate?id=${id}`, {}),
+    onSuccess: invalidate
+  })
+}
+
 export function useSortByTime() {
   const invalidate = useInvalidateTickets()
   return useMutation({
