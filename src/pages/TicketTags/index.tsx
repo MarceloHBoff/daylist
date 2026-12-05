@@ -24,17 +24,14 @@ export default function TicketTags() {
         <span>Ticket by Tags</span>
 
         <div className="me-4 flex items-center">
-          <input
-            id="green-checkbox"
-            type="checkbox"
-            checked={onlyUndated}
-            onChange={() => setOnlyUndated(!onlyUndated)}
-            className="h-8 w-8 cursor-pointer rounded border-neutral-700 bg-neutral-950 text-sky-500 focus:ring-2 focus:ring-sky-500/40"
-          />
-          <label
-            htmlFor="green-checkbox"
-            className="ms-2 cursor-pointer text-lg font-medium text-neutral-400"
-          >
+          <label className="flex h-10 cursor-pointer select-none items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-3 text-xs font-medium text-neutral-300 shadow-sm transition-all hover:border-sky-400/50 hover:text-neutral-100">
+            <input
+              type="checkbox"
+              className="peer sr-only"
+              checked={onlyUndated}
+              onChange={event => setOnlyUndated(event.target.checked)}
+            />
+            <span className="relative h-4 w-7 rounded-full bg-neutral-700 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-3 after:w-3 after:rounded-full after:bg-neutral-300 after:transition-transform peer-checked:bg-green-500/70 peer-checked:after:translate-x-3 peer-checked:after:bg-white" />
             Only undated
           </label>
         </div>

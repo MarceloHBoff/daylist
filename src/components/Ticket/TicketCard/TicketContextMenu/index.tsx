@@ -57,9 +57,7 @@ export default function TicketContextMenu({ ticket }: TicketContextMenuProps) {
         return
       case 'Replicate':
         handleClose()
-        loader(() =>
-          replicateTicket.mutateAsync(ticket.id).catch(() => {})
-        )
+        loader(() => replicateTicket.mutateAsync(ticket.id).catch(() => {}))
         return
       case 'Delete':
         deleteTicket.mutate(ticket.id)

@@ -7,5 +7,5 @@ export default async function Week({
 }) {
   const { week } = await params
 
-  return <Dashboard week={Number(week)} />
+  return <Dashboard offset={Number(week)} />
 }

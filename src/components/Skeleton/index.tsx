@@ -1,6 +1,6 @@
 type SkeletonProps = {
   count: number
-  type: 'ticket' | 'tag'
+  type: 'ticket' | 'tag' | 'row'
 }
 
 function TicketSkeleton() {
@@ -17,6 +17,15 @@ function TicketSkeleton() {
   )
 }
 
+function RowSkeleton() {
+  return (
+    <div className="flex animate-pulse items-center gap-2 px-2 py-1.5">
+      <div className="h-4 w-4 flex-shrink-0 rounded-full bg-neutral-800" />
+      <div className="h-3 flex-1 rounded bg-neutral-800" />
+    </div>
+  )
+}
+
 function TagSkeleton() {
   return (
     <div className="mb-4 flex animate-pulse items-center border-b border-neutral-800 p-2">
@@ -28,7 +37,12 @@ function TagSkeleton() {
 }
 
 export default function Skeleton({ count, type }: SkeletonProps) {
-  const Item = type === 'ticket' ? TicketSkeleton : TagSkeleton
+  const Item =
+    type === 'ticket'
+      ? TicketSkeleton
+      : type === 'row'
+        ? RowSkeleton
+        : TagSkeleton
 
   return (
     <>
