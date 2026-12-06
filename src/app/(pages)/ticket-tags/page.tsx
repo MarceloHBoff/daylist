@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 
-import TicketTags from '@/pages/TicketTags'
+import TicketTags from '@/screens/TicketTags'
 
 export const metadata: Metadata = {
   title: 'Ticket by Tag | Day List'

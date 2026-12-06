@@ -17,6 +17,11 @@ export default async function handler(
     const userId = await auth(req, res)
 
     const id = req.query.id as string
+    const scope = req.query.scope as string
+
+    if (scope !== 'business' && scope !== 'all') {
+      throw new RequestError('Invalid replicate scope', 400)
+    }
 
     const ticket = unwrap<Ticket>(
       await supabase
@@ -36,10 +41,15 @@ export default async function handler(
       throw new RequestError('Only Monday tickets can be replicated', 400)
     }
 
-    for (let offset = 1; offset <= 7; offset++) {
+    const offsets =
+      scope === 'business' ? [1, 2, 3, 4, 7] : [1, 2, 3, 4, 5, 6, 7]
+
+    for (const offset of offsets) {
       await createTicket({
         description: ticket.description,
         tagId: ticket.tagId,
+        type: ticket.type,
+        durationMinutes: ticket.durationMinutes,
         userId,
         date: zonedDate(y, m, d + offset, h, min)
       } as Ticket)

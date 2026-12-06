@@ -15,7 +15,9 @@ export default async function Login() {
           <div className="flex flex-col items-center justify-center">
             <Image src="/favicon.ico" width={80} height={80} alt="Day list" />
 
-            <span className="my-4 text-4xl font-bold text-neutral-50">Day list</span>
+            <span className="my-4 text-4xl font-bold text-neutral-50">
+              Day list
+            </span>
             <span className="text-center text-base font-medium text-neutral-500 md:text-xl">
               Optimize your day completion your tasks
             </span>

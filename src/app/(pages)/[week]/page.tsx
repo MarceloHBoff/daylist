@@ -1,4 +1,4 @@
-import Dashboard from '@/pages/Dashboard'
+import Dashboard from '@/screens/Dashboard'
 
 export default async function Week({
   params

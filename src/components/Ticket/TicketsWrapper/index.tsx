@@ -1,5 +1,6 @@
-import Image from 'next/image'
+import { ReactNode } from 'react'
 
+import { SortIcon } from '@/components/Icons'
 import { ComponentProps } from '@/types'
 
 import TicketForm from '../TicketForm'
@@ -14,6 +15,7 @@ type TicketsWrapperProps = ComponentProps & {
   compact?: boolean
   className?: string
   count?: number
+  headerExtra?: ReactNode
 }
 
 const DEFAULT_SIZE =
@@ -29,6 +31,7 @@ export default function TicketsWrapper({
   compact = false,
   className = DEFAULT_SIZE,
   count,
+  headerExtra,
   children
 }: TicketsWrapperProps) {
   // @ts-ignore
@@ -71,15 +74,19 @@ export default function TicketsWrapper({
 
             {onReorder && (
               <button
-                className="ml-3 opacity-60 transition-opacity hover:opacity-100"
+                className="ml-3 text-neutral-100 opacity-60 transition-opacity hover:opacity-100"
                 type="button"
+                aria-label="Sort by time"
+                title="Sort by time"
                 onClick={onReorder}
               >
-                <Image alt="sort" src="/reorder.svg" height={14} width={14} />
+                <SortIcon size={14} />
               </button>
             )}
           </>
         )}
+
+        {headerExtra}
       </div>
 
       {children}

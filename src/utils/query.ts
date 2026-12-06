@@ -1,5 +1,6 @@
+import RequestError from '@/error/requestError'
 import { supabase, unwrap } from '@/lib/supabase'
-import { Ticket } from '@/models/ticket'
+import { Ticket, TicketType } from '@/models/ticket'
 
 import { parseTicketDate, zonedDayRange } from './timezone'
 
@@ -15,8 +16,37 @@ export async function countTicketsOnDay(userId: string, date: Date) {
   return count ?? 0
 }
 
+const TICKET_TYPES: TicketType[] = ['task', 'event', 'goal']
+
+export function normalizeTicketType(data: Partial<Ticket>) {
+  const type = data.type ?? 'task'
+  if (!TICKET_TYPES.includes(type)) {
+    throw new RequestError('Invalid ticket type', 400)
+  }
+  data.type = type
+
+  if (type === 'goal') {
+    data.date = null
+    data.durationMinutes = null
+    return data
+  }
+
+  if (type === 'event') {
+    const duration = Number(data.durationMinutes)
+    if (!data.date || !Number.isInteger(duration) || duration <= 0) {
+      throw new RequestError('Events need a date and a duration', 400)
+    }
+    data.durationMinutes = duration
+    return data
+  }
+
+  data.durationMinutes = null
+  return data
+}
+
 export async function createTicket(data: Ticket) {
   data.done = false
+  normalizeTicketType(data)
   if (data.date) {
     data.date = parseTicketDate(data.date)
   }

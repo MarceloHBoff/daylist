@@ -42,6 +42,15 @@ export function useOutdatedTickets(initialDate: Date) {
   })
 }
 
+export function useGoalTickets() {
+  return useQuery({
+    queryKey: [...TICKETS_KEY, 'goals'],
+    queryFn: () =>
+      apiGet<TicketWithTag[]>('/tickets/goals', { cache: 'no-cache' }),
+    staleTime: 0
+  })
+}
+
 export function useAllTickets() {
   return useQuery({
     queryKey: [...TICKETS_KEY, 'all'],
@@ -140,6 +149,9 @@ export function useInsertTicket() {
           date: newTicket.date as unknown as Date,
           done: false,
           tagId: newTicket.tagId ?? null,
+          type: newTicket.type ?? 'task',
+          durationMinutes: newTicket.durationMinutes ?? null,
+          googleEventId: null,
           order: 9999,
           userId: '',
           createdAt: new Date(),
@@ -281,7 +293,8 @@ export function useDuplicateTicket() {
 export function useReplicateTicket() {
   const invalidate = useInvalidateTickets()
   return useMutation({
-    mutationFn: (id: string) => apiPost(`/tickets/replicate?id=${id}`, {}),
+    mutationFn: ({ id, scope }: { id: string; scope: 'business' | 'all' }) =>
+      apiPost(`/tickets/replicate?id=${id}&scope=${scope}`, {}),
     onSuccess: invalidate
   })
 }

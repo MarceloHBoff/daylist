@@ -74,7 +74,7 @@ export default function TicketRow({
       )}
 
       {!ticket.done && (
-        <div className="flex flex-shrink-0 items-center [&_img]:h-[18px] [&_img]:w-[18px]">
+        <div className="flex flex-shrink-0 items-center">
           <TicketContextMenu ticket={ticket} />
         </div>
       )}

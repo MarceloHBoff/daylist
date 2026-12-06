@@ -1,33 +1,25 @@
 'use client'
 
-import Image from 'next/image'
-
 import { useState } from 'react'
 
+import ActionsMenu, { Action } from '@/components/ActionsMenu'
+import { DuplicateIcon, RepeatIcon } from '@/components/Icons'
+import ModalContent from '@/components/Modal/ModalContent'
 import TicketForm from '@/components/Ticket/TicketForm'
 import { useLoading } from '@/hooks/loading'
 import { useDeleteTicket, useReplicateTicket } from '@/hooks/tickets'
-import { TicketWithTag } from '@/models/ticket'
+import { TicketType, TicketWithTag } from '@/models/ticket'
 import { zonedParts } from '@/utils/timezone'
 
 type TicketContextMenuProps = {
   ticket: TicketWithTag
 }
 
-const options = [
-  {
-    label: 'Duplicate',
-    icon: '/duplicate.svg'
-  },
-  {
-    label: 'Replicate',
-    icon: '/calendar.svg'
-  },
-  {
-    label: 'Delete',
-    icon: '/delete.svg'
-  }
-]
+const itemNames: Record<TicketType, string> = {
+  task: 'ticket',
+  event: 'event',
+  goal: 'goal'
+}
 
 function isMonday(date: Date | string | null) {
   if (!date) return false
@@ -35,82 +27,55 @@ function isMonday(date: Date | string | null) {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 1
 }
 
+const choiceClass =
+  'rounded-lg border border-neutral-800 px-4 py-3 text-left transition-colors hover:bg-neutral-900'
+
 export default function TicketContextMenu({ ticket }: TicketContextMenuProps) {
-  const [open, setOpen] = useState(false)
+  const [showEdit, setShowEdit] = useState(false)
   const [showDuplicate, setShowDuplicate] = useState(false)
+  const [showReplicate, setShowReplicate] = useState(false)
   const deleteTicket = useDeleteTicket()
   const replicateTicket = useReplicateTicket()
   const { loader } = useLoading()
 
-  const visibleOptions = options.filter(
-    item => item.label !== 'Replicate' || isMonday(ticket.date)
-  )
-
-  const handleOpen = () => setOpen(true)
-  const handleClose = () => setOpen(false)
-
-  const onClickMenu = async (label: string) => {
-    switch (label) {
-      case 'Duplicate':
-        handleClose()
-        setShowDuplicate(true)
-        return
-      case 'Replicate':
-        handleClose()
-        loader(() => replicateTicket.mutateAsync(ticket.id).catch(() => {}))
-        return
-      case 'Delete':
-        deleteTicket.mutate(ticket.id)
-        break
-      default:
-        break
-    }
-    handleClose()
+  const handleReplicate = (scope: 'business' | 'all') => {
+    setShowReplicate(false)
+    loader(() =>
+      replicateTicket.mutateAsync({ id: ticket.id, scope }).catch(() => {})
+    )
   }
 
+  const actions: Action[] = [
+    {
+      label: 'Duplicate',
+      icon: <DuplicateIcon />,
+      onClick: () => setShowDuplicate(true)
+    },
+    ...(isMonday(ticket.date)
+      ? [
+          {
+            label: 'Replicate',
+            icon: <RepeatIcon />,
+            onClick: () => setShowReplicate(true)
+          }
+        ]
+      : [])
+  ]
+
   return (
-    <div
-      className="relative"
-      onContextMenu={e => {
-        e.preventDefault()
-        handleOpen()
-      }}
-    >
-      <div
-        className="hidden cursor-pointer group-hover:block"
-        onClick={handleOpen}
-      >
-        <Image src="/more.svg" alt="More" width={24} height={24} />
-      </div>
+    <>
+      <ActionsMenu
+        itemName={itemNames[ticket.type] ?? 'ticket'}
+        onEdit={() => setShowEdit(true)}
+        onDelete={() => deleteTicket.mutate(ticket.id)}
+        actions={actions}
+      />
 
-      {open && (
-        <div className="">
-          <ul
-            className="absolute z-50 min-w-44 rounded-lg border border-neutral-800 bg-neutral-950 py-2 shadow-2xl shadow-black/60"
-            style={{ top: 20, right: 20 }}
-          >
-            {visibleOptions.map(item => (
-              <li
-                key={item.label}
-                className="flex cursor-pointer items-center px-4 py-2 text-neutral-100 transition-colors hover:bg-neutral-900"
-                onClick={() => onClickMenu(item.label)}
-              >
-                <Image
-                  src={item.icon}
-                  alt={item.label}
-                  width={20}
-                  height={20}
-                  className="opacity-75"
-                />
-
-                <span className="ml-4">{item.label}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="fixed inset-0 z-40" onClick={handleClose} />
-        </div>
-      )}
+      <TicketForm
+        open={showEdit}
+        onClose={() => setShowEdit(false)}
+        defaultValues={{ ...ticket }}
+      />
 
       <TicketForm
         open={showDuplicate}
@@ -118,9 +83,44 @@ export default function TicketContextMenu({ ticket }: TicketContextMenuProps) {
         defaultValues={{
           description: ticket.description,
           date: ticket.date,
-          tagId: ticket.tagId
+          tagId: ticket.tagId,
+          type: ticket.type,
+          durationMinutes: ticket.durationMinutes
         }}
       />
-    </div>
+
+      {showReplicate && (
+        <ModalContent
+          title="Replicate ticket"
+          onClose={() => setShowReplicate(false)}
+        >
+          <p className="mb-4 text-neutral-300">
+            Which days of the week should the ticket be replicated to?
+          </p>
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => handleReplicate('business')}
+              className={choiceClass}
+            >
+              <span className="block font-medium">Business days only</span>
+              <span className="block text-sm text-neutral-500">
+                Tuesday to Friday and next Monday
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleReplicate('all')}
+              className={choiceClass}
+            >
+              <span className="block font-medium">All days</span>
+              <span className="block text-sm text-neutral-500">
+                Tuesday through next Monday
+              </span>
+            </button>
+          </div>
+        </ModalContent>
+      )}
+    </>
   )
 }

@@ -1,18 +1,9 @@
-export default function CompactIcon() {
+import Icon, { IconProps } from '../Icon'
+
+export default function CompactIcon(props: IconProps) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      {[3, 6.33, 9.67, 13].map(y => (
-        <line
-          key={y}
-          x1="2"
-          x2="14"
-          y1={y}
-          y2={y}
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-      ))}
-    </svg>
+    <Icon {...props}>
+      <path d="M3 4.5h18M3 9.5h18M3 14.5h18M3 19.5h18" />
+    </Icon>
   )
 }

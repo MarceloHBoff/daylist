@@ -4,6 +4,7 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 export type Density = 'comfortable' | 'compact'
 export type Period = 'day' | 'week' | 'month'
+export type ShoppingView = 'grid' | 'list'
 
 const DENSITY_KEY = 'daylist:density'
 const PERIOD_KEY = 'daylist:period'
@@ -21,7 +22,7 @@ function subscribe(onChange: () => void) {
   }
 }
 
-function usePreference<T extends string>(
+export function usePreference<T extends string>(
   key: string,
   allowed: T[],
   fallback: T
@@ -46,6 +47,27 @@ function usePreference<T extends string>(
   return [value, setValue] as const
 }
 
+export function useStoredFlag(key: string, fallback: boolean) {
+  const stored = useSyncExternalStore(
+    subscribe,
+    () => window.localStorage.getItem(key),
+    () => null
+  )
+
+  const value = stored === null ? fallback : stored === 'true'
+
+  const setValue = useCallback(
+    (next: boolean) => {
+      if (next === fallback) window.localStorage.removeItem(key)
+      else window.localStorage.setItem(key, String(next))
+      window.dispatchEvent(new Event(CHANGE_EVENT))
+    },
+    [key, fallback]
+  )
+
+  return [value, setValue] as const
+}
+
 export function useViewPreferences() {
   const [density, setDensity] = usePreference(
     DENSITY_KEY,
@@ -61,4 +83,15 @@ export function useViewPreferences() {
     setDensity,
     setPeriod
   }
+}
+
+const SHOPPING_VIEWS: ShoppingView[] = ['grid', 'list']
+
+export function useShoppingView() {
+  const [view, setView] = usePreference(
+    'daylist:shopping-view',
+    SHOPPING_VIEWS,
+    'grid'
+  )
+  return [view ?? 'grid', setView] as const
 }

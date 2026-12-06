@@ -24,6 +24,7 @@ export default async function handler(
         .single()
     )
     ticket.done = false
+    ticket.googleEventId = null
 
     if (ticket.date) {
       ticket.order = 1 + (await countTicketsOnDay(userId, ticket.date))

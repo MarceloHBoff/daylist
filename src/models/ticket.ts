@@ -7,6 +7,8 @@ export type Tag = {
   userId: string
 }
 
+export type TicketType = 'task' | 'event' | 'goal'
+
 export type Ticket = {
   id: string
   description: string
@@ -16,6 +18,9 @@ export type Ticket = {
   order: number
   userId: string
   tagId: string | null
+  type: TicketType
+  durationMinutes: number | null
+  googleEventId: string | null
 }
 
 export type TicketWithTag = Ticket & { tag: Tag | null }

@@ -1,4 +1,4 @@
-import TagIcon from '@/components/TagIcon'
+import { TagIcon } from '@/components/Icons'
 
 type TagBadgeProps = {
   color: string
@@ -9,7 +9,7 @@ type TagBadgeProps = {
 export default function TagBadge({
   color,
   description,
-  showIcon = false,
+  showIcon = false
 }: TagBadgeProps) {
   if (showIcon) {
     return (
@@ -18,10 +18,10 @@ export default function TagBadge({
         style={{
           backgroundColor: `${color}22`,
           color,
-          border: `1px solid ${color}44`,
+          border: `1px solid ${color}44`
         }}
       >
-        <TagIcon color={color} />
+        <TagIcon size={14} />
         {description}
       </span>
     )
@@ -33,7 +33,7 @@ export default function TagBadge({
       style={{
         backgroundColor: `${color}1f`,
         color,
-        border: `1px solid ${color}33`,
+        border: `1px solid ${color}33`
       }}
     >
       <span

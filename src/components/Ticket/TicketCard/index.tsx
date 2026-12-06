@@ -1,5 +1,4 @@
-import Image from 'next/image'
-
+import { CalendarIcon } from '@/components/Icons'
 import TagBadge from '@/components/TagBadge'
 import { TicketWithTag } from '@/models/ticket'
 import { getDaySuffix } from '@/utils/date'
@@ -35,12 +34,7 @@ export default function Ticket({ ticket, showDate = false }: TicketProps) {
 
           {showDate && ticket.date && (
             <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-neutral-500">
-              <Image
-                src="/calendar.svg"
-                alt="calendar"
-                width={11}
-                height={11}
-              />
+              <CalendarIcon size={12} />
               {getDaySuffix(ticket.date)}
             </span>
           )}

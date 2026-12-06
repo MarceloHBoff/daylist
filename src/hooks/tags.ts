@@ -9,7 +9,9 @@ export const TAGS_KEY = ['tags']
 export function useTags() {
   return useQuery({
     queryKey: TAGS_KEY,
-    queryFn: () => apiGet<TagWithTickets[]>('/tags', { cache: 'no-cache' })
+    queryFn: () => apiGet<TagWithTickets[]>('/tags', { cache: 'no-cache' }),
+    staleTime: Infinity,
+    gcTime: Infinity
   })
 }
 

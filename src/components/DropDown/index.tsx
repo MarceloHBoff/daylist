@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
-
 import { useState } from 'react'
+
+import { ChevronDownIcon } from '@/components/Icons'
 
 import DateForm from './DateForm'
 
@@ -19,18 +19,12 @@ export default function DropDown() {
   return (
     <div className="relative">
       <button
-        className="relative z-50 flex w-56 items-center rounded-xl border border-sky-400/40 bg-sky-500/10 p-3 font-medium text-sky-300 shadow-[0_0_0_1px_rgba(56,189,248,0.1),0_4px_16px_-6px_rgba(56,189,248,0.4)] transition-all hover:border-sky-400/70 hover:bg-sky-500/15 hover:text-sky-200 hover:shadow-[0_0_0_1px_rgba(56,189,248,0.2),0_6px_24px_-6px_rgba(56,189,248,0.55)]"
+        className="relative z-50 flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(56,189,248,0.4),0_4px_16px_-4px_rgba(56,189,248,0.45)] transition-all hover:bg-sky-400 hover:shadow-[0_0_0_1px_rgba(56,189,248,0.6),0_6px_20px_-4px_rgba(56,189,248,0.6)]"
         type="button"
         onClick={() => setIsOpen(true)}
       >
-        Create Tickets
-        <Image
-          className="ml-auto opacity-80"
-          alt="Down"
-          src="/down.svg"
-          width={18}
-          height={18}
-        />
+        + Create tickets
+        <ChevronDownIcon className="opacity-80" />
       </button>
 
       {isOpen && (
@@ -40,7 +34,7 @@ export default function DropDown() {
             onClick={() => setIsOpen(false)}
           />
 
-          <ul className="absolute z-50 mt-2 w-full overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 shadow-2xl shadow-black/60">
+          <ul className="absolute z-50 mt-2 w-56 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 shadow-2xl shadow-black/60">
             {options.map((p, index) => (
               <DateForm
                 key={p}

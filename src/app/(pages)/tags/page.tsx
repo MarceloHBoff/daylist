@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 
-import Tags from '@/pages/Tags'
+import Tags from '@/screens/Tags'
 
 export const metadata: Metadata = {
   title: 'Tags | Day List'

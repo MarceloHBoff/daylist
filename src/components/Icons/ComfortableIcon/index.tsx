@@ -1,24 +1,10 @@
-export default function ComfortableIcon() {
+import Icon, { IconProps } from '../Icon'
+
+export default function ComfortableIcon(props: IconProps) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <rect
-        x="2"
-        y="2"
-        width="12"
-        height="5"
-        rx="1.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <rect
-        x="2"
-        y="9"
-        width="12"
-        height="5"
-        rx="1.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-    </svg>
+    <Icon {...props}>
+      <rect x="3" y="3" width="18" height="7.5" rx="2" />
+      <rect x="3" y="13.5" width="18" height="7.5" rx="2" />
+    </Icon>
   )
 }

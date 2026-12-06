@@ -4,7 +4,7 @@ import RequestError from '@/error/requestError'
 import { supabase, unwrap } from '@/lib/supabase'
 import { Ticket } from '@/models/ticket'
 import auth from '@/utils/auth'
-import { countTicketsOnDay } from '@/utils/query'
+import { countTicketsOnDay, normalizeTicketType } from '@/utils/query'
 import { parseTicketDate, zonedDayRange } from '@/utils/timezone'
 
 export default async function handler(
@@ -16,7 +16,7 @@ export default async function handler(
 
     const { body } = req
 
-    const data = JSON.parse(body) as Ticket
+    const data = normalizeTicketType(JSON.parse(body)) as Ticket
 
     const ticketDb = unwrap<Ticket>(
       await supabase
@@ -44,6 +44,8 @@ export default async function handler(
           description: data.description,
           date: data.date ? parseTicketDate(data.date) : null,
           tagId: data.tagId,
+          type: data.type,
+          durationMinutes: data.durationMinutes,
           order: data.order ?? 1
         })
         .eq('id', data.id)

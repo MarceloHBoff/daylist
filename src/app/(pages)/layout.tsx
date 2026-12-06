@@ -3,7 +3,7 @@ import { ComponentProps } from '@/types'
 
 export default function PagesLayout({ children }: ComponentProps) {
   return (
-    <main className="h-screen w-full bg-black">
+    <main className="min-h-screen w-full bg-black pb-20 lg:pb-0">
       <Menu />
 
       {children}

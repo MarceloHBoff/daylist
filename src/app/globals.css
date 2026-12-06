@@ -33,14 +33,6 @@
   height: calc(100vh - 243px);
 }
 
-.h-ticket-tags {
-  height: calc(100vh - 116px);
-}
-
-.h-ticket-tags .h-ticket-list {
-  height: calc(100vh - 162px);
-}
-
 .scrollbar-stable {
   scrollbar-gutter: stable;
 }

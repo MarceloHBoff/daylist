@@ -20,6 +20,7 @@ export default async function handler(
         .select('*, tag:tags(*)')
         .eq('userId', userId)
         .eq('done', false)
+        .neq('type', 'event')
         .lt(
           'date',
           initialDate

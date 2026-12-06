@@ -17,8 +17,15 @@ export async function apiGet<T>(path: string, init?: RequestInit) {
 }
 
 export async function apiPost(path: string, data: any) {
-  return await api(path, {
+  const response = await api(path, {
     method: 'post',
     body: JSON.stringify(data)
   })
+
+  if (!response.ok) {
+    const { message } = await response.json().catch(() => ({}))
+    throw new RequestError(message ?? response.statusText, response.status)
+  }
+
+  return response
 }

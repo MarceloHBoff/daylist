@@ -4,10 +4,11 @@ import { ReactNode, useState } from 'react'
 
 import * as Form from '@/components/Form'
 import ModalContent from '@/components/Modal/ModalContent'
-import TagSelect from '@/components/TagSelect'
 import { useInsertTicket, useUpdateTicket } from '@/hooks/tickets'
 import { Ticket } from '@/models/ticket'
 import { format } from 'date-fns'
+
+import TicketTypeFields, { TicketTypeTabs } from './TicketTypeFields'
 
 type TicketFormProps = {
   opener?: ReactNode
@@ -39,6 +40,8 @@ export default function TicketForm({
 
   const onSubmit = async (data: Ticket) => {
     handleClose()
+    if (data.type !== 'event') data.durationMinutes = null
+    if (data.type === 'goal') data.date = null
     if (data.id) {
       updateTicket.mutate(data)
     } else {
@@ -61,23 +64,20 @@ export default function TicketForm({
             onSubmit={onSubmit}
             defaultData={{
               ...defaultValues,
+              type: defaultValues?.type ?? 'task',
               date: defaultValues?.date
                 ? format(defaultValues.date, "yyyy-MM-dd'T'HH:mm:ss")
                 : null
             }}
           >
+            <TicketTypeTabs />
+
             <Form.Input
               name="description"
               placeholder="Type your ticket description..."
             />
 
-            <div className="mt-2 xl:flex">
-              <div className="mb-2 xl:mr-2">
-                <Form.Input name="date" type="datetime-local" />
-              </div>
-
-              <TagSelect />
-            </div>
+            <TicketTypeFields />
 
             <Form.Submit />
           </Form.Form>

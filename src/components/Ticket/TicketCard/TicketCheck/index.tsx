@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { CheckIcon } from '@/components/Icons'
 import { useMarkAsDone, useMarkAsUndone } from '@/hooks/tickets'
 import { plop } from '@/utils/audio'
 import confetti from 'canvas-confetti'
@@ -114,24 +115,13 @@ export default function TicketCheck({ id, done = false }: TicketCheckProps) {
       onClick={onMarkAsDone}
       disabled={isDisabled}
     >
-      <svg
-        className={`inset-0 m-auto h-4 w-4 transition-all duration-200 ${
+      <CheckIcon
+        className={`inset-0 m-auto transition-all duration-200 ${
           done || isCompleting
             ? 'scale-100 text-neutral-950 opacity-100'
             : 'scale-75 text-green-400 opacity-0 group-hover:scale-100 group-hover:opacity-100'
         }`}
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="M5 13l4 4L19 7"
-        />
-      </svg>
+      />
     </button>
   )
 }
