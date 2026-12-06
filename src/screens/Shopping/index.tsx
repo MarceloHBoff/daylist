@@ -3,7 +3,7 @@
 import { ReactNode, useState } from 'react'
 
 import CompletedToggle from '@/components/CompletedToggle'
-import { CompactIcon, GridIcon } from '@/components/Icons'
+import { CompactIcon, GridIcon, PlusIcon } from '@/components/Icons'
 import PageHeader, { PageAction } from '@/components/PageHeader'
 import ShoppingCard from '@/components/Shopping/ShoppingCard'
 import ShoppingForm from '@/components/Shopping/ShoppingForm'
@@ -65,7 +65,10 @@ export default function Shopping() {
           onChange={setShowPurchased}
         />
 
-        <PageAction onClick={() => setCreating(true)}>+ New item</PageAction>
+        <PageAction onClick={() => setCreating(true)}>
+          <PlusIcon />
+          New item
+        </PageAction>
       </PageHeader>
 
       {isLoading && (

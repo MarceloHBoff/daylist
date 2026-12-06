@@ -282,14 +282,6 @@ export function useDeleteTicket() {
   })
 }
 
-export function useDuplicateTicket() {
-  const invalidate = useInvalidateTickets()
-  return useMutation({
-    mutationFn: (id: string) => apiPost(`/tickets/duplicate?id=${id}`, {}),
-    onSuccess: invalidate
-  })
-}
-
 export function useReplicateTicket() {
   const invalidate = useInvalidateTickets()
   return useMutation({

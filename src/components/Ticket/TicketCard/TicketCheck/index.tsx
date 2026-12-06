@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { CheckIcon } from '@/components/Icons'
+import CheckCircle from '@/components/CheckCircle'
 import { useMarkAsDone, useMarkAsUndone } from '@/hooks/tickets'
 import { plop } from '@/utils/audio'
 import confetti from 'canvas-confetti'
@@ -101,27 +101,13 @@ export default function TicketCheck({ id, done = false }: TicketCheckProps) {
     markAsUndone.isPending
 
   return (
-    <button
+    <CheckCircle
       ref={buttonRef}
-      type="button"
-      aria-label={done ? 'Mark task as incomplete' : 'Complete task'}
-      title={done ? 'Mark as incomplete' : 'Complete task'}
-      data-completing={isCompleting ? 'true' : undefined}
-      className={`group h-5 w-5 flex-shrink-0 rounded-full border transition-all duration-200 ${
-        done || isCompleting
-          ? 'scale-110 border-green-400 bg-green-400 text-neutral-950 shadow-[0_0_16px_-2px_rgba(74,222,128,0.65)]'
-          : 'border-neutral-700 hover:border-green-400 hover:bg-green-400/10 hover:shadow-[0_0_12px_-2px_rgba(74,222,128,0.4)] disabled:cursor-not-allowed disabled:opacity-45'
-      }`}
+      checked={done}
+      active={isCompleting}
+      label={done ? 'Mark as incomplete' : 'Complete task'}
       onClick={onMarkAsDone}
       disabled={isDisabled}
-    >
-      <CheckIcon
-        className={`inset-0 m-auto transition-all duration-200 ${
-          done || isCompleting
-            ? 'scale-100 text-neutral-950 opacity-100'
-            : 'scale-75 text-green-400 opacity-0 group-hover:scale-100 group-hover:opacity-100'
-        }`}
-      />
-    </button>
+    />
   )
 }

@@ -14,7 +14,7 @@ export function PageAction({
   return (
     <button
       type="button"
-      className={`h-10 rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 text-sm font-semibold text-sky-300 transition-colors hover:bg-sky-500/15 hover:text-sky-200 ${className}`}
+      className={`inline-flex h-10 items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 text-sm font-semibold text-sky-300 transition-colors hover:bg-sky-500/15 hover:text-sky-200 ${className}`}
       {...props}
     >
       {children}

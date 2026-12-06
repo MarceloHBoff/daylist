@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 
+import AddButton from '@/components/AddButton'
 import { SortIcon } from '@/components/Icons'
 import { ComponentProps } from '@/types'
 
@@ -95,19 +96,9 @@ export default function TicketsWrapper({
         <TicketForm
           defaultValues={defaultValues}
           opener={
-            compact ? (
-              <div className="mx-1 mt-1 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-xs text-neutral-500 transition-colors hover:bg-sky-400/10 hover:text-sky-200">
-                <span className="font-bold text-sky-400">+</span>
-                Add ticket
-              </div>
-            ) : (
-              <div className="group/add mx-2 mt-2 flex w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-neutral-700 bg-neutral-900/40 px-3 py-2 text-neutral-300 transition-all hover:border-sky-400/60 hover:bg-sky-400/10 hover:text-sky-200 hover:shadow-[0_0_0_1px_rgba(56,189,248,0.15)]">
-                <span className="text-lg font-bold text-sky-400 transition-transform group-hover/add:scale-110">
-                  +
-                </span>
-                <span className="text-sm font-medium">Add ticket</span>
-              </div>
-            )
+            <div className={compact ? 'mx-1 mt-1' : 'mx-2 mt-2'}>
+              <AddButton label="Add ticket" size={compact ? 'sm' : 'md'} />
+            </div>
           }
         />
       )}

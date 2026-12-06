@@ -16,6 +16,7 @@ import type { IconProps } from './Icon'
 import ImageIcon from './ImageIcon'
 import ListIcon from './ListIcon'
 import MoreIcon from './MoreIcon'
+import PlusIcon from './PlusIcon'
 import RepeatIcon from './RepeatIcon'
 import SignOutIcon from './SignOutIcon'
 import SortIcon from './SortIcon'
@@ -43,6 +44,7 @@ export {
   ImageIcon,
   ListIcon,
   MoreIcon,
+  PlusIcon,
   RepeatIcon,
   SignOutIcon,
   SortIcon,

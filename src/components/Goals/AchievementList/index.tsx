@@ -1,13 +1,14 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { useState } from 'react'
 
 import ActionsMenu from '@/components/ActionsMenu'
-import { CheckIcon, TrophyIcon } from '@/components/Icons'
+import AddButton from '@/components/AddButton'
+import CheckCircle from '@/components/CheckCircle'
+import { TrophyIcon } from '@/components/Icons'
 import {
   useAchievements,
   useDeleteAchievement,
-  useInsertAchievement,
   useUpdateAchievement
 } from '@/hooks/achievements'
 import { Achievement } from '@/models/achievement'
@@ -24,22 +25,14 @@ export default function AchievementList({
   compact = false
 }: AchievementListProps) {
   const { data: achievements = [], isLoading } = useAchievements()
-  const insert = useInsertAchievement()
   const update = useUpdateAchievement()
   const remove = useDeleteAchievement()
-  const [text, setText] = useState('')
+  const [creating, setCreating] = useState(false)
   const [editing, setEditing] = useState<Achievement | null>(null)
 
   const done = achievements.filter(a => a.done).length
   const progress = achievements.length ? (done / achievements.length) * 100 : 0
   const visible = achievements.filter(a => showDone || !a.done)
-
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    if (!text.trim()) return
-    insert.mutate(text.trim())
-    setText('')
-  }
 
   return (
     <section className="flex flex-col gap-2.5 rounded-2xl border border-amber-400/30 bg-amber-400/[0.04] p-4">
@@ -71,20 +64,14 @@ export default function AchievementList({
             compact ? 'px-3 py-2' : 'p-3.5'
           } ${achievement.done ? 'opacity-60' : ''}`}
         >
-          <button
-            type="button"
-            aria-label={achievement.done ? 'Mark as not done' : 'Mark as done'}
+          <CheckCircle
+            tone="amber"
+            checked={achievement.done}
+            label={achievement.done ? 'Mark as not done' : 'Mark as done'}
             onClick={() =>
               update.mutate({ id: achievement.id, done: !achievement.done })
             }
-            className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border transition-colors ${
-              achievement.done
-                ? 'border-amber-400 bg-amber-400 text-neutral-950'
-                : 'border-neutral-600 text-transparent hover:border-amber-400'
-            }`}
-          >
-            <CheckIcon size={12} strokeWidth={3} />
-          </button>
+          />
           <span
             title={achievement.description}
             className={`min-w-0 flex-1 truncate font-medium ${
@@ -105,6 +92,12 @@ export default function AchievementList({
         </article>
       ))}
 
+      <AddButton
+        label="Add achievement"
+        tone="amber"
+        onClick={() => setCreating(true)}
+      />
+
       {editing && (
         <AchievementForm
           achievement={editing}
@@ -112,14 +105,7 @@ export default function AchievementList({
         />
       )}
 
-      <form onSubmit={onSubmit} className="flex gap-2">
-        <input
-          value={text}
-          onChange={event => setText(event.target.value)}
-          placeholder="+ Add achievement"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-dashed border-amber-400/40 bg-transparent px-3 text-[13px] text-neutral-100 outline-none placeholder:text-amber-300/70 focus:border-amber-400/70"
-        />
-      </form>
+      {creating && <AchievementForm onClose={() => setCreating(false)} />}
     </section>
   )
 }

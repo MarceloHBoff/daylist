@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 
-import { ChevronDownIcon } from '@/components/Icons'
+import { ChevronDownIcon, PlusIcon } from '@/components/Icons'
+import { PageAction } from '@/components/PageHeader'
 
 import DateForm from './DateForm'
 
@@ -18,14 +19,15 @@ export default function DropDown() {
 
   return (
     <div className="relative">
-      <button
-        className="relative z-50 flex h-10 items-center gap-2 rounded-xl bg-sky-500 px-4 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(56,189,248,0.4),0_4px_16px_-4px_rgba(56,189,248,0.45)] transition-all hover:bg-sky-400 hover:shadow-[0_0_0_1px_rgba(56,189,248,0.6),0_6px_20px_-4px_rgba(56,189,248,0.6)]"
-        type="button"
+      <PageAction
+        className="relative z-50"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(true)}
       >
-        + Create tickets
+        <PlusIcon />
+        New tickets
         <ChevronDownIcon className="opacity-80" />
-      </button>
+      </PageAction>
 
       {isOpen && (
         <>

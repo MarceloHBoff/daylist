@@ -22,10 +22,19 @@ type ActionsMenuProps = {
 
 const MENU_WIDTH = 216
 const ITEM_HEIGHT = 36
+const MENU_CHROME = 10
+const SEPARATOR_HEIGHT = 9
 const MARGIN = 8
 
-function menuPosition(anchor: DOMRect, itemCount: number) {
-  const height = itemCount * ITEM_HEIGHT + 2 * MARGIN
+function menuPosition(
+  anchor: DOMRect,
+  itemCount: number,
+  hasSeparator: boolean
+) {
+  const height =
+    itemCount * ITEM_HEIGHT +
+    MENU_CHROME +
+    (hasSeparator ? SEPARATOR_HEIGHT : 0)
   const left = Math.max(
     MARGIN,
     Math.min(anchor.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - MARGIN)
@@ -109,7 +118,11 @@ export default function ActionsMenu({
             <ul
               role="menu"
               className="fixed z-[71] rounded-xl border border-neutral-800 bg-neutral-950 p-1 shadow-2xl shadow-black/60"
-              style={menuPosition(anchor, items.length + (onDelete ? 1 : 0))}
+              style={menuPosition(
+                anchor,
+                items.length + (onDelete ? 1 : 0),
+                Boolean(onDelete) && items.length > 0
+              )}
             >
               {items.map(item => (
                 <li key={item.label} role="none">

@@ -1,5 +1,6 @@
 'use client'
 
+import AddButton from '@/components/AddButton'
 import { GoalIcon } from '@/components/Icons'
 import * as Ticket from '@/components/Ticket'
 import { useGoalTickets } from '@/hooks/tickets'
@@ -35,11 +36,7 @@ export default function GoalList({ showDone, density }: GoalListProps) {
 
       <Ticket.TicketForm
         defaultValues={{ type: 'goal' }}
-        opener={
-          <div className="flex h-10 cursor-pointer items-center justify-center rounded-xl border border-dashed border-neutral-600 text-[13px] font-medium text-sky-300 transition-colors hover:border-sky-400/60 hover:bg-sky-400/10">
-            + Add goal
-          </div>
-        }
+        opener={<AddButton label="Add goal" />}
       />
     </section>
   )

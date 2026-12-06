@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 
+import AddButton from '@/components/AddButton'
 import { CloseIcon } from '@/components/Icons'
 import ModalContent from '@/components/Modal/ModalContent'
 import { useInsertShoppingItem, useUpdateShoppingItem } from '@/hooks/shopping'
@@ -130,13 +131,11 @@ export default function ShoppingForm({ item, onClose }: ShoppingFormProps) {
               </button>
             </div>
           ))}
-          <button
-            type="button"
+          <AddButton
+            label="Add link"
+            size="sm"
             onClick={() => setLinks([...links, { url: '', price: '' }])}
-            className="self-start rounded-lg border border-dashed border-neutral-600 px-3 py-1.5 text-xs text-neutral-400 transition-colors hover:border-sky-400/60 hover:text-sky-200"
-          >
-            + Add link
-          </button>
+          />
         </div>
 
         <div className="mt-2 flex justify-end">

@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 
+import { PlusIcon } from '@/components/Icons'
 import PageHeader, { PageAction } from '@/components/PageHeader'
 import RequestError from '@/error/requestError'
 import { useTags } from '@/hooks/tags'
@@ -24,7 +25,14 @@ export default function Tags() {
         title="Tags"
         description="Drag to reorder. The number shows how many open tickets each tag has."
       >
-        <TagForm opener={<PageAction>+ New tag</PageAction>} />
+        <TagForm
+          opener={
+            <PageAction>
+              <PlusIcon />
+              New tag
+            </PageAction>
+          }
+        />
       </PageHeader>
 
       {!isLoading && tags.length === 0 && (

@@ -2,6 +2,7 @@
 
 import { CSSProperties } from 'react'
 
+import AddButton from '@/components/AddButton'
 import { CalendarIcon } from '@/components/Icons'
 import * as Ticket from '@/components/Ticket'
 import { useStoredFlag } from '@/hooks/viewPreferences'
@@ -80,9 +81,7 @@ export default function EventsStrip({
                     durationMinutes: 60
                   }}
                   opener={
-                    <div className="flex h-6 cursor-pointer items-center justify-center rounded-md border border-dashed border-transparent text-[11px] text-neutral-600 transition-colors hover:border-violet-400/50 hover:text-violet-200 group-hover/day:border-neutral-800">
-                      + Event
-                    </div>
+                    <AddButton label="Add event" tone="violet" size="sm" />
                   }
                 />
               </>

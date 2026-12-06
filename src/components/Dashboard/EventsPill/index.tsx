@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 
+import AddButton from '@/components/AddButton'
 import { CalendarIcon } from '@/components/Icons'
 import Popover from '@/components/Popover'
 import * as Ticket from '@/components/Ticket'
@@ -57,11 +58,7 @@ export default function EventsPill({ day, events }: EventsPillProps) {
               type: 'event',
               durationMinutes: 60
             }}
-            opener={
-              <div className="flex h-9 cursor-pointer items-center justify-center rounded-lg border border-dashed border-violet-400/50 text-[13px] font-medium text-violet-300 transition-colors hover:bg-violet-500/10">
-                + New event
-              </div>
-            }
+            opener={<AddButton label="Add event" tone="violet" />}
           />
         </div>
       </Popover>
