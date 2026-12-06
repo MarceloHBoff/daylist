@@ -4,6 +4,7 @@ import RequestError from '@/error/requestError'
 import { supabase, unwrap } from '@/lib/supabase'
 import { Ticket } from '@/models/ticket'
 import auth from '@/utils/auth'
+import { getCalendarToken, syncTicketToCalendar } from '@/utils/googleCalendar'
 import { createTicket } from '@/utils/query'
 import { zonedDate, zonedParts } from '@/utils/timezone'
 
@@ -44,8 +45,10 @@ export default async function handler(
     const offsets =
       scope === 'business' ? [1, 2, 3, 4, 7] : [1, 2, 3, 4, 5, 6, 7]
 
+    const calendarToken = await getCalendarToken(req)
+
     for (const offset of offsets) {
-      await createTicket({
+      const created = await createTicket({
         description: ticket.description,
         tagId: ticket.tagId,
         goalId: ticket.goalId,
@@ -54,6 +57,7 @@ export default async function handler(
         userId,
         date: zonedDate(y, m, d + offset, h, min)
       } as Ticket)
+      await syncTicketToCalendar(calendarToken, created)
     }
 
     return res.status(204).send('')

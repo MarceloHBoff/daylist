@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import RequestError from '@/error/requestError'
 import { Ticket } from '@/models/ticket'
 import auth from '@/utils/auth'
+import { getCalendarToken, syncTicketToCalendar } from '@/utils/googleCalendar'
 import { createTicket } from '@/utils/query'
 
 export default async function handler(
@@ -17,7 +18,10 @@ export default async function handler(
     const data = JSON.parse(body) as Ticket
 
     data.userId = userId
-    const ticket = await createTicket(data)
+    const ticket = await syncTicketToCalendar(
+      await getCalendarToken(req),
+      await createTicket(data)
+    )
 
     return res.status(201).json(ticket)
   } catch (e) {

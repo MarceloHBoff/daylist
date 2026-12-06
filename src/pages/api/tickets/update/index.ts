@@ -4,6 +4,7 @@ import RequestError from '@/error/requestError'
 import { supabase, unwrap } from '@/lib/supabase'
 import { Ticket } from '@/models/ticket'
 import auth from '@/utils/auth'
+import { getCalendarToken, syncTicketToCalendar } from '@/utils/googleCalendar'
 import {
   countTicketsOnDay,
   normalizeGoalId,
@@ -42,7 +43,7 @@ export default async function handler(
         1 + (await countTicketsOnDay(userId, parseTicketDate(data.date)))
     }
 
-    const ticket = unwrap(
+    const ticket = unwrap<Ticket>(
       await supabase
         .from('tickets')
         .update({
@@ -59,6 +60,8 @@ export default async function handler(
         .select()
         .single()
     )
+
+    await syncTicketToCalendar(await getCalendarToken(req), ticket)
 
     return res.status(200).send(ticket)
   } catch (e) {

@@ -12,6 +12,7 @@ import {
 } from '@/components/Icons'
 import type { Density, Period } from '@/hooks/viewPreferences'
 
+import CalendarConnect from '../CalendarConnect'
 import GoalsDrawer from '../GoalsDrawer'
 
 type DashboardHeaderProps = {
@@ -123,6 +124,8 @@ export default function DashboardHeader({
           />
 
           <GoalsDrawer />
+
+          <CalendarConnect />
 
           {offset > 0 && (
             <Link
