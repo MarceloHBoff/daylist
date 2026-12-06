@@ -16,7 +16,7 @@ export default async function handler(
     const tickets = unwrap<TicketWithTag[]>(
       await supabase
         .from('tickets')
-        .select('*, tag:tags(*)')
+        .select('*, tag:tags(*), goal:goals(id, description)')
         .eq('userId', userId)
         .eq('done', false)
         .neq('type', 'event')

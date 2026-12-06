@@ -1,9 +1,11 @@
 'use client'
 
 import { apiGet, apiPost } from '@/lib/api'
+import { GoalWithTickets } from '@/models/goal'
 import { TagWithTickets, Ticket, TicketWithTag } from '@/models/ticket'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
+import { GOALS_KEY, setGoalTicketDone } from './goals'
 import { TAGS_KEY } from './tags'
 
 export const TICKETS_KEY = ['tickets']
@@ -42,15 +44,6 @@ export function useOutdatedTickets(initialDate: Date) {
   })
 }
 
-export function useGoalTickets() {
-  return useQuery({
-    queryKey: [...TICKETS_KEY, 'goals'],
-    queryFn: () =>
-      apiGet<TicketWithTag[]>('/tickets/goals', { cache: 'no-cache' }),
-    staleTime: 0
-  })
-}
-
 export function useAllTickets() {
   return useQuery({
     queryKey: [...TICKETS_KEY, 'all'],
@@ -79,6 +72,9 @@ export function useMarkAsDone() {
           old?.map(ticket =>
             ticket.id === id ? { ...ticket, done: true } : ticket
           ) ?? old
+      )
+      queryClient.setQueryData<GoalWithTickets[]>(GOALS_KEY, old =>
+        setGoalTicketDone(old, id, true)
       )
       queryClient.setQueriesData<TicketWithTag[]>(
         { queryKey: [...TICKETS_KEY, 'outdated'] },
@@ -113,6 +109,9 @@ export function useMarkAsUndone() {
           old?.map(ticket =>
             ticket.id === id ? { ...ticket, done: false } : ticket
           ) ?? old
+      )
+      queryClient.setQueryData<GoalWithTickets[]>(GOALS_KEY, old =>
+        setGoalTicketDone(old, id, false)
       )
 
       return { previousData }
@@ -149,6 +148,7 @@ export function useInsertTicket() {
           date: newTicket.date as unknown as Date,
           done: false,
           tagId: newTicket.tagId ?? null,
+          goalId: newTicket.goalId ?? null,
           type: newTicket.type ?? 'task',
           durationMinutes: newTicket.durationMinutes ?? null,
           googleEventId: null,

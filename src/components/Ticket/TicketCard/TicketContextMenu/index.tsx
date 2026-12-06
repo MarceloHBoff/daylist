@@ -17,8 +17,7 @@ type TicketContextMenuProps = {
 
 const itemNames: Record<TicketType, string> = {
   task: 'ticket',
-  event: 'event',
-  goal: 'goal'
+  event: 'event'
 }
 
 function isMonday(date: Date | string | null) {
@@ -84,6 +83,7 @@ export default function TicketContextMenu({ ticket }: TicketContextMenuProps) {
           description: ticket.description,
           date: ticket.date,
           tagId: ticket.tagId,
+          goalId: ticket.goalId,
           type: ticket.type,
           durationMinutes: ticket.durationMinutes
         }}

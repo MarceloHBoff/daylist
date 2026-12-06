@@ -15,7 +15,7 @@ export default function Goals() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-5 md:p-10">
       <PageHeader
         title="Goals"
-        description="Achievements are the big objectives. Goals are tickets without a date, done whenever there's time."
+        description="Achievements are the big objectives. Each goal has its own tickets and is done when all of them are."
       >
         <CompletedToggle
           label="Completed"

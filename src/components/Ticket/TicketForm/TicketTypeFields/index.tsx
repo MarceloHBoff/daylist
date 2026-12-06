@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 
 import * as Form from '@/components/Form'
+import GoalSelect from '@/components/Goals/GoalSelect'
 import TagSelect from '@/components/TagSelect'
 import { TicketType } from '@/models/ticket'
 
@@ -13,8 +14,7 @@ const TYPES: { value: TicketType; label: string; active: string }[] = [
     value: 'event',
     label: 'Event',
     active: 'bg-violet-500/20 text-violet-200'
-  },
-  { value: 'goal', label: 'Goal', active: 'bg-amber-400/15 text-amber-200' }
+  }
 ]
 
 const DURATIONS = [15, 30, 60, 90, 120]
@@ -34,7 +34,7 @@ export function TicketTypeTabs() {
       name="type"
       control={control}
       render={({ field }) => (
-        <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-neutral-700 bg-neutral-900 p-1">
+        <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-neutral-700 bg-neutral-900 p-1">
           {TYPES.map(type => (
             <button
               key={type.value}
@@ -128,17 +128,6 @@ function DurationPicker() {
 export default function TicketTypeFields() {
   const type = useWatch({ name: 'type' }) as TicketType
 
-  if (type === 'goal') {
-    return (
-      <div className="mt-2 flex flex-col gap-2">
-        <TagSelect />
-        <span className="rounded-lg border border-dashed border-amber-800 bg-amber-400/5 px-3 py-2 text-xs text-amber-200">
-          No date — stays open until done. Shown in Goals.
-        </span>
-      </div>
-    )
-  }
-
   return (
     <>
       <div className="mt-2 xl:flex">
@@ -154,6 +143,8 @@ export default function TicketTypeFields() {
       </div>
 
       {type === 'event' && <DurationPicker />}
+
+      <GoalSelect />
     </>
   )
 }

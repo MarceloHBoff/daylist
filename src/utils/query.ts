@@ -16,7 +16,7 @@ export async function countTicketsOnDay(userId: string, date: Date) {
   return count ?? 0
 }
 
-const TICKET_TYPES: TicketType[] = ['task', 'event', 'goal']
+const TICKET_TYPES: TicketType[] = ['task', 'event']
 
 export function normalizeTicketType(data: Partial<Ticket>) {
   const type = data.type ?? 'task'
@@ -24,12 +24,6 @@ export function normalizeTicketType(data: Partial<Ticket>) {
     throw new RequestError('Invalid ticket type', 400)
   }
   data.type = type
-
-  if (type === 'goal') {
-    data.date = null
-    data.durationMinutes = null
-    return data
-  }
 
   if (type === 'event') {
     const duration = Number(data.durationMinutes)
@@ -44,9 +38,28 @@ export function normalizeTicketType(data: Partial<Ticket>) {
   return data
 }
 
+export async function normalizeGoalId(userId: string, data: Partial<Ticket>) {
+  if (!data.goalId) {
+    data.goalId = null
+    return data
+  }
+
+  const { count, error } = await supabase
+    .from('goals')
+    .select('*', { count: 'exact', head: true })
+    .eq('id', data.goalId)
+    .eq('userId', userId)
+  unwrap({ data: null, error })
+  if (!count) {
+    throw new RequestError('Goal not found', 404)
+  }
+  return data
+}
+
 export async function createTicket(data: Ticket) {
   data.done = false
   normalizeTicketType(data)
+  await normalizeGoalId(data.userId, data)
   if (data.date) {
     data.date = parseTicketDate(data.date)
   }

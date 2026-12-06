@@ -16,7 +16,7 @@ export default async function handler(
     const tickets = unwrap(
       await supabase
         .from('tickets')
-        .select('*, tag:tags(*)')
+        .select('*, tag:tags(*), goal:goals(id, description)')
         .eq('userId', userId)
         .gte('date', new Date(String(initialDate)).toISOString())
         .lt('date', new Date(String(finalDate)).toISOString())

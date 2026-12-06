@@ -16,6 +16,7 @@ type ActionsMenuProps = {
   itemName: string
   onEdit?: () => void
   onDelete?: () => void
+  deleteMessage?: string
   actions?: Action[]
   className?: string
 }
@@ -51,6 +52,7 @@ export default function ActionsMenu({
   itemName,
   onEdit,
   onDelete,
+  deleteMessage,
   actions = [],
   className = ''
 }: ActionsMenuProps) {
@@ -165,7 +167,10 @@ export default function ActionsMenu({
       {confirming && onDelete && (
         <ConfirmDialog
           title={`Delete ${itemName}?`}
-          message={`This ${itemName} will be permanently deleted. This action cannot be undone.`}
+          message={
+            deleteMessage ??
+            `This ${itemName} will be permanently deleted. This action cannot be undone.`
+          }
           confirmLabel="Delete"
           onConfirm={() => {
             setConfirming(false)

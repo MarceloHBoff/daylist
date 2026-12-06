@@ -1,3 +1,4 @@
+import { GoalIcon } from '@/components/Icons'
 import { TicketWithTag } from '@/models/ticket'
 import { getDaySuffix } from '@/utils/date'
 import { format } from 'date-fns'
@@ -20,6 +21,7 @@ export default function TicketRow({
     showDate && ticket.date ? getDaySuffix(ticket.date) : null,
     time,
     ticket.tag?.description,
+    ticket.goal?.description,
     ticket.description
   ]
     .filter(Boolean)
@@ -57,6 +59,15 @@ export default function TicketRow({
           className="h-2 w-2 flex-shrink-0 rounded-full"
           style={{ backgroundColor: ticket.tag.color }}
         />
+      )}
+
+      {ticket.goal && (
+        <span
+          title={ticket.goal.description}
+          className="flex-shrink-0 text-sky-300/80"
+        >
+          <GoalIcon size={12} />
+        </span>
       )}
 
       <div className="min-w-0 flex-1">

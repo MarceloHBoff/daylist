@@ -8,11 +8,11 @@ import { createPortal } from 'react-dom'
 import { AchievementList, GoalList } from '@/components/Goals'
 import { CloseIcon, GoalIcon } from '@/components/Icons'
 import { useAchievements } from '@/hooks/achievements'
-import { useGoalTickets } from '@/hooks/tickets'
+import { useGoals } from '@/hooks/goals'
 
 export default function GoalsDrawer() {
   const [open, setOpen] = useState(false)
-  const { data: goals = [] } = useGoalTickets()
+  const { data: goals = [] } = useGoals()
   const { data: achievements = [] } = useAchievements()
   const pending =
     goals.filter(goal => !goal.done).length +

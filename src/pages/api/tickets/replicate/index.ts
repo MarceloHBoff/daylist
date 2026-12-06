@@ -48,6 +48,7 @@ export default async function handler(
       await createTicket({
         description: ticket.description,
         tagId: ticket.tagId,
+        goalId: ticket.goalId,
         type: ticket.type,
         durationMinutes: ticket.durationMinutes,
         userId,

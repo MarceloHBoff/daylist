@@ -41,7 +41,6 @@ export default function TicketForm({
   const onSubmit = async (data: Ticket) => {
     handleClose()
     if (data.type !== 'event') data.durationMinutes = null
-    if (data.type === 'goal') data.date = null
     if (data.id) {
       updateTicket.mutate(data)
     } else {
@@ -65,6 +64,7 @@ export default function TicketForm({
             defaultData={{
               ...defaultValues,
               type: defaultValues?.type ?? 'task',
+              goalId: defaultValues?.goalId ?? '',
               date: defaultValues?.date
                 ? format(defaultValues.date, "yyyy-MM-dd'T'HH:mm:ss")
                 : null
