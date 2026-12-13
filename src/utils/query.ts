@@ -1,8 +1,10 @@
 import RequestError from '@/error/requestError'
 import { supabase, unwrap } from '@/lib/supabase'
+import { Goal } from '@/models/goal'
 import { Ticket, TicketType } from '@/models/ticket'
 
 import { parseTicketDate, zonedDayRange } from './timezone'
+import { weekGoalName } from './weekGoal'
 
 export async function countTicketsOnDay(userId: string, date: Date) {
   const { gte, lt } = zonedDayRange(date)
@@ -75,4 +77,38 @@ export async function createTicket(data: Ticket) {
   return unwrap<Ticket>(
     await supabase.from('tickets').insert(data).select().single()
   )
+}
+
+export async function createGoal(userId: string, description: string) {
+  const { count, error } = await supabase
+    .from('goals')
+    .select('*', { count: 'exact', head: true })
+    .eq('userId', userId)
+  unwrap({ data: null, error })
+
+  return unwrap<Goal>(
+    await supabase
+      .from('goals')
+      .insert({ description, userId, order: (count ?? 0) + 1 })
+      .select()
+      .single()
+  )
+}
+
+export async function getOrCreateWeekGoal(
+  userId: string,
+  description = weekGoalName()
+) {
+  const existing = unwrap<Goal[]>(
+    await supabase
+      .from('goals')
+      .select('*')
+      .eq('userId', userId)
+      .ilike('description', description)
+      .order('createdAt')
+      .limit(1)
+  )
+  if (existing.length) return existing[0]
+
+  return createGoal(userId, description)
 }

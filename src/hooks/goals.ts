@@ -30,6 +30,10 @@ export function useInsertGoal() {
   )
 }
 
+export function useInsertNextWeekGoal() {
+  return useGoalMutation(() => apiPost('/goals/next-week', {}))
+}
+
 export function useUpdateGoal() {
   return useGoalMutation((data: { id: string; description: string }) =>
     apiPost('/goals/update', data)

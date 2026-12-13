@@ -14,6 +14,7 @@ import type { Density, Period } from '@/hooks/viewPreferences'
 
 import CalendarConnect from '../CalendarConnect'
 import GoalsDrawer from '../GoalsDrawer'
+import { drawerHiddenClass, GoalsPanelBreakpoint } from '../GoalsPanel'
 
 type DashboardHeaderProps = {
   offset: number
@@ -24,6 +25,7 @@ type DashboardHeaderProps = {
   onDensityChange: (density: Density) => void
   period: Period
   onPeriodChange: (period: Period) => void
+  goalsPanel?: GoalsPanelBreakpoint | null
 }
 
 type SegmentOption<T> = {
@@ -93,7 +95,8 @@ export default function DashboardHeader({
   density,
   onDensityChange,
   period,
-  onPeriodChange
+  onPeriodChange,
+  goalsPanel = null
 }: DashboardHeaderProps) {
   return (
     <div className="m-2 flex flex-wrap items-center justify-between gap-4 md:m-5">
@@ -123,7 +126,9 @@ export default function DashboardHeader({
             onChange={onShowCompletedChange}
           />
 
-          <GoalsDrawer />
+          <div className={goalsPanel ? drawerHiddenClass[goalsPanel] : ''}>
+            <GoalsDrawer />
+          </div>
 
           <CalendarConnect />
 
@@ -136,11 +141,7 @@ export default function DashboardHeader({
               <ChevronLeftIcon size={20} />
             </Link>
           )}
-          <Link
-            href={`/${offset + 1}`}
-            className={navClass}
-            aria-label="Next"
-          >
+          <Link href={`/${offset + 1}`} className={navClass} aria-label="Next">
             <ChevronRightIcon size={20} />
           </Link>
         </div>

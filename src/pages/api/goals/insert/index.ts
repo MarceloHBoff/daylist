@@ -1,8 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 import RequestError from '@/error/requestError'
-import { supabase, unwrap } from '@/lib/supabase'
 import auth from '@/utils/auth'
+import { createGoal } from '@/utils/query'
 
 export default async function handler(
   req: NextApiRequest,
@@ -16,23 +16,7 @@ export default async function handler(
       throw new RequestError('Description is required', 400)
     }
 
-    const { count, error } = await supabase
-      .from('goals')
-      .select('*', { count: 'exact', head: true })
-      .eq('userId', userId)
-    unwrap({ data: null, error })
-
-    const goal = unwrap(
-      await supabase
-        .from('goals')
-        .insert({
-          description: description.trim(),
-          userId,
-          order: (count ?? 0) + 1
-        })
-        .select()
-        .single()
-    )
+    const goal = await createGoal(userId, description.trim())
 
     return res.status(201).json(goal)
   } catch (e) {

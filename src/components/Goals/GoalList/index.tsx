@@ -2,9 +2,11 @@
 
 import { FormEvent, useState } from 'react'
 
+import AddButton from '@/components/AddButton'
 import { GoalIcon } from '@/components/Icons'
-import { useGoals, useInsertGoal } from '@/hooks/goals'
+import { useGoals, useInsertGoal, useInsertNextWeekGoal } from '@/hooks/goals'
 import type { Density } from '@/hooks/viewPreferences'
+import { nextWeekGoalName } from '@/utils/weekGoal'
 
 import GoalCard from '../GoalCard'
 
@@ -16,6 +18,7 @@ type GoalListProps = {
 export default function GoalList({ showDone, density }: GoalListProps) {
   const { data: goals = [], isLoading } = useGoals()
   const insert = useInsertGoal()
+  const insertNextWeek = useInsertNextWeekGoal()
   const [text, setText] = useState('')
 
   const done = goals.filter(goal => goal.done).length
@@ -59,6 +62,13 @@ export default function GoalList({ showDone, density }: GoalListProps) {
           onChange={event => setText(event.target.value)}
           placeholder="+ New goal"
           className="h-10 min-w-0 flex-1 rounded-xl border border-dashed border-neutral-600 bg-transparent px-3 text-[13px] text-neutral-100 outline-none placeholder:text-sky-300 focus:border-sky-400/60"
+        />
+        <AddButton
+          label="Next week"
+          title={nextWeekGoalName()}
+          disabled={insertNextWeek.isPending}
+          onClick={() => insertNextWeek.mutate(undefined)}
+          className="!w-auto shrink-0 px-3"
         />
       </form>
     </section>
