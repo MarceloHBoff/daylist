@@ -13,18 +13,22 @@ const LIST_MAX_HEIGHT = 208
 const GAP = 8
 
 function listPosition(anchor: DOMRect): CSSProperties {
-  const spaceBelow = window.innerHeight - anchor.bottom - GAP * 2
-  const openUp = spaceBelow < LIST_MAX_HEIGHT && anchor.top > spaceBelow
-  const maxHeight = Math.min(
-    LIST_MAX_HEIGHT,
-    openUp ? anchor.top - GAP * 2 : spaceBelow
+  const viewport = window.visualViewport
+  const visibleTop = viewport?.offsetTop ?? 0
+  const visibleBottom = visibleTop + (viewport?.height ?? window.innerHeight)
+  const spaceBelow = visibleBottom - anchor.bottom - GAP * 2
+  const spaceAbove = anchor.top - visibleTop - GAP * 2
+  const openUp = spaceBelow < LIST_MAX_HEIGHT && spaceAbove > spaceBelow
+  const maxHeight = Math.max(
+    0,
+    Math.min(LIST_MAX_HEIGHT, openUp ? spaceAbove : spaceBelow)
   )
   return {
     left: anchor.left,
     width: anchor.width,
     maxHeight,
     ...(openUp
-      ? { bottom: window.innerHeight - anchor.top + GAP }
+      ? { top: anchor.top - GAP, transform: 'translateY(-100%)' }
       : { top: anchor.bottom + GAP })
   }
 }
@@ -38,23 +42,28 @@ export default function Select({ options, name }: SelectProps) {
   const [text, setText] = useState('')
   const isOpen = anchor !== null
 
-  const open = () => {
+  const updateAnchor = useCallback(() => {
     if (buttonRef.current) setAnchor(buttonRef.current.getBoundingClientRect())
-  }
+  }, [])
   const close = useCallback(() => setAnchor(null), [])
 
   useEffect(() => {
     if (!isOpen) return
+    const viewport = window.visualViewport
     const onScroll = (event: Event) => {
-      if (!listRef.current?.contains(event.target as Node)) close()
+      if (!listRef.current?.contains(event.target as Node)) updateAnchor()
     }
-    window.addEventListener('resize', close)
+    window.addEventListener('resize', updateAnchor)
     window.addEventListener('scroll', onScroll, true)
+    viewport?.addEventListener('resize', updateAnchor)
+    viewport?.addEventListener('scroll', updateAnchor)
     return () => {
-      window.removeEventListener('resize', close)
+      window.removeEventListener('resize', updateAnchor)
       window.removeEventListener('scroll', onScroll, true)
+      viewport?.removeEventListener('resize', updateAnchor)
+      viewport?.removeEventListener('scroll', updateAnchor)
     }
-  }, [isOpen, close])
+  }, [isOpen, updateAnchor])
 
   const filteredOptions = options.filter(
     p =>
@@ -75,7 +84,7 @@ export default function Select({ options, name }: SelectProps) {
               ref={buttonRef}
               className="flex min-h-16 w-full items-center rounded-xl border border-neutral-800 bg-black p-4 text-left text-neutral-50 outline-none transition-colors focus:border-sky-400/40 focus:shadow-[0_0_0_3px_rgba(56,189,248,0.1)]"
               type="button"
-              onClick={() => !isOpen && open()}
+              onClick={() => !isOpen && updateAnchor()}
             >
               {isOpen ? (
                 <input
