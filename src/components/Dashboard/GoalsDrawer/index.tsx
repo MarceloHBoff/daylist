@@ -5,18 +5,14 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { AchievementList, GoalList } from '@/components/Goals'
+import { GoalTabs } from '@/components/Goals'
 import { CloseIcon, GoalIcon } from '@/components/Icons'
-import { useAchievements } from '@/hooks/achievements'
 import { useGoals } from '@/hooks/goals'
 
 export default function GoalsDrawer() {
   const [open, setOpen] = useState(false)
   const { data: goals = [] } = useGoals()
-  const { data: achievements = [] } = useAchievements()
-  const pending =
-    goals.filter(goal => !goal.done).length +
-    achievements.filter(achievement => !achievement.done).length
+  const pending = goals.filter(goal => !goal.done).length
 
   useEffect(() => {
     if (!open) return
@@ -32,14 +28,14 @@ export default function GoalsDrawer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-10 items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-3 text-xs font-medium text-neutral-300 shadow-sm transition-all hover:border-amber-400/50 hover:text-neutral-100"
+        className="flex h-10 items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-3 text-xs font-medium text-neutral-300 shadow-sm transition-all hover:border-purple-400/50 hover:text-neutral-100"
       >
-        <span className="text-amber-300">
+        <span className="text-purple-300">
           <GoalIcon />
         </span>
         Goals
         {pending > 0 && (
-          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-amber-400/15 px-1 text-[11px] text-amber-200">
+          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-purple-400/15 px-1 text-[11px] text-purple-200">
             {pending}
           </span>
         )}
@@ -78,8 +74,7 @@ export default function GoalsDrawer() {
                 </div>
               </div>
 
-              <AchievementList showDone={false} compact />
-              <GoalList showDone={false} density="compact" />
+              <GoalTabs showDone={false} density="compact" />
             </aside>
           </>,
           document.body

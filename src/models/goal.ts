@@ -3,6 +3,7 @@ import { TicketWithTag } from './ticket'
 export type Goal = {
   id: string
   description: string
+  isAchievement: boolean
   order: number
   userId: string
   createdAt: Date

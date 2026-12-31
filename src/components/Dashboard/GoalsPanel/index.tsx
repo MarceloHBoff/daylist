@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 
-import { AchievementList, GoalList } from '@/components/Goals'
+import { GoalTabs } from '@/components/Goals'
 
 export type GoalsPanelBreakpoint = 'xl' | 'wide'
 
@@ -37,8 +37,7 @@ export default function GoalsPanel({
         </Link>
       </div>
 
-      <AchievementList showDone={false} compact />
-      <GoalList showDone={false} density="compact" />
+      <GoalTabs showDone={false} density="compact" />
     </aside>
   )
 }

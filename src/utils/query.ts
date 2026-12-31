@@ -79,7 +79,11 @@ export async function createTicket(data: Ticket) {
   )
 }
 
-export async function createGoal(userId: string, description: string) {
+export async function createGoal(
+  userId: string,
+  description: string,
+  isAchievement = false
+) {
   const { count, error } = await supabase
     .from('goals')
     .select('*', { count: 'exact', head: true })
@@ -89,7 +93,12 @@ export async function createGoal(userId: string, description: string) {
   return unwrap<Goal>(
     await supabase
       .from('goals')
-      .insert({ description, userId, order: (count ?? 0) + 1 })
+      .insert({
+        description,
+        isAchievement,
+        userId,
+        order: (count ?? 0) + 1
+      })
       .select()
       .single()
   )

@@ -64,7 +64,7 @@ export default function TicketRow({
       {ticket.goal && (
         <span
           title={ticket.goal.description}
-          className="flex-shrink-0 text-sky-300/80"
+          className={`flex-shrink-0 ${ticket.goal.isAchievement ? 'text-amber-300/80' : 'text-purple-300/80'}`}
         >
           <GoalIcon size={12} />
         </span>

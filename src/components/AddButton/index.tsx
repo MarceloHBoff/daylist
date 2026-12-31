@@ -2,7 +2,7 @@ import { ComponentPropsWithoutRef } from 'react'
 
 import { PlusIcon } from '@/components/Icons'
 
-type Tone = 'sky' | 'violet' | 'amber'
+type Tone = 'sky' | 'violet' | 'amber' | 'purple'
 
 type AddButtonProps = ComponentPropsWithoutRef<'button'> & {
   label: string
@@ -24,6 +24,11 @@ const tones: Record<Tone, { icon: string; hover: string }> = {
     icon: 'text-amber-400',
     hover:
       'hover:border-amber-400/60 hover:bg-amber-400/10 hover:text-amber-200'
+  },
+  purple: {
+    icon: 'text-purple-400',
+    hover:
+      'hover:border-purple-400/60 hover:bg-purple-400/10 hover:text-purple-200'
   }
 }
 

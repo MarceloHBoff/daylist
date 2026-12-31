@@ -1,7 +1,7 @@
 'use client'
 
 import { apiGet, apiPost } from '@/lib/api'
-import { GoalWithTickets } from '@/models/goal'
+import { Goal, GoalWithTickets } from '@/models/goal'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 const TICKETS_PREFIX = ['tickets']
@@ -25,8 +25,8 @@ function useGoalMutation<T>(mutationFn: (data: T) => Promise<unknown>) {
 }
 
 export function useInsertGoal() {
-  return useGoalMutation((description: string) =>
-    apiPost('/goals/insert', { description })
+  return useGoalMutation((data: Pick<Goal, 'description' | 'isAchievement'>) =>
+    apiPost('/goals/insert', data)
   )
 }
 
@@ -35,7 +35,7 @@ export function useInsertNextWeekGoal() {
 }
 
 export function useUpdateGoal() {
-  return useGoalMutation((data: { id: string; description: string }) =>
+  return useGoalMutation((data: Pick<Goal, 'id' | 'description'>) =>
     apiPost('/goals/update', data)
   )
 }

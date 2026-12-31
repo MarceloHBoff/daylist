@@ -35,7 +35,7 @@ export default function Ticket({ ticket, showDate = false }: TicketProps) {
           {ticket.goal && (
             <span
               title={ticket.goal.description}
-              className="inline-flex h-5 max-w-40 items-center gap-1 rounded-md border border-sky-400/25 bg-sky-400/10 px-1.5 text-[11px] font-medium text-sky-200"
+              className={`inline-flex h-5 max-w-40 items-center gap-1 rounded-md border px-1.5 text-[11px] font-medium ${ticket.goal.isAchievement ? 'border-amber-400/25 bg-amber-400/10 text-amber-200' : 'border-purple-400/25 bg-purple-400/10 text-purple-200'}`}
             >
               <GoalIcon size={11} />
               <span className="truncate">{ticket.goal.description}</span>

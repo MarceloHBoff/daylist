@@ -3,7 +3,6 @@
 import { FormEvent, useState } from 'react'
 
 import AddButton from '@/components/AddButton'
-import { GoalIcon } from '@/components/Icons'
 import { useGoals, useInsertGoal, useInsertNextWeekGoal } from '@/hooks/goals'
 import type { Density } from '@/hooks/viewPreferences'
 import { nextWeekGoalName } from '@/utils/weekGoal'
@@ -11,38 +10,40 @@ import { nextWeekGoalName } from '@/utils/weekGoal'
 import GoalCard from '../GoalCard'
 
 type GoalListProps = {
+  isAchievement: boolean
   showDone: boolean
   density: Density
 }
 
-export default function GoalList({ showDone, density }: GoalListProps) {
+export default function GoalList({
+  isAchievement,
+  showDone,
+  density
+}: GoalListProps) {
   const { data: goals = [], isLoading } = useGoals()
   const insert = useInsertGoal()
   const insertNextWeek = useInsertNextWeekGoal()
   const [text, setText] = useState('')
 
-  const done = goals.filter(goal => goal.done).length
-  const visible = goals.filter(goal => showDone || !goal.done)
+  const visible = goals.filter(
+    goal => goal.isAchievement === isAchievement && (showDone || !goal.done)
+  )
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
     if (!text.trim()) return
-    insert.mutate(text.trim())
+    insert.mutate({ description: text.trim(), isAchievement })
     setText('')
   }
 
   return (
-    <section className="flex flex-col gap-2.5 rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
-      <div className="flex items-center gap-2.5 px-1 text-sky-300">
-        <GoalIcon size={18} />
-        <strong className="text-[13px] font-semibold uppercase tracking-wider text-sky-200">
-          Goals
-        </strong>
-        <span className="ml-auto text-xs text-neutral-400">
-          {done} of {goals.length} done
-        </span>
-      </div>
-
+    <section
+      className={`flex flex-col gap-2.5 rounded-2xl border p-4 ${
+        isAchievement
+          ? 'border-amber-400/30 bg-amber-400/[0.04]'
+          : 'border-purple-400/30 bg-purple-400/[0.04]'
+      }`}
+    >
       {isLoading && (
         <div className="h-12 animate-pulse rounded-xl bg-neutral-900" />
       )}
@@ -60,16 +61,23 @@ export default function GoalList({ showDone, density }: GoalListProps) {
         <input
           value={text}
           onChange={event => setText(event.target.value)}
-          placeholder="+ New goal"
-          className="h-10 min-w-0 flex-1 rounded-xl border border-dashed border-neutral-600 bg-transparent px-3 text-[13px] text-neutral-100 outline-none placeholder:text-sky-300 focus:border-sky-400/60"
+          placeholder={isAchievement ? '+ New achievement' : '+ New goal'}
+          className={`h-10 min-w-0 flex-1 rounded-xl border border-dashed border-neutral-600 bg-transparent px-3 text-[13px] text-neutral-100 outline-none ${
+            isAchievement
+              ? 'placeholder:text-amber-300 focus:border-amber-400/60'
+              : 'placeholder:text-purple-300 focus:border-purple-400/60'
+          }`}
         />
-        <AddButton
-          label="Next week"
-          title={nextWeekGoalName()}
-          disabled={insertNextWeek.isPending}
-          onClick={() => insertNextWeek.mutate(undefined)}
-          className="!w-auto shrink-0 px-3"
-        />
+        {!isAchievement && (
+          <AddButton
+            label="Next week"
+            tone="purple"
+            title={nextWeekGoalName()}
+            disabled={insertNextWeek.isPending}
+            onClick={() => insertNextWeek.mutate(undefined)}
+            className="!w-auto shrink-0 px-3"
+          />
+        )}
       </form>
     </section>
   )

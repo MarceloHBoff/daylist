@@ -26,6 +26,6 @@ export type Ticket = {
 
 export type TicketWithTag = Ticket & {
   tag: Tag | null
-  goal?: { id: string; description: string } | null
+  goal?: { id: string; description: string; isAchievement: boolean } | null
 }
 export type TagWithTickets = Tag & { ticket: Ticket[] }

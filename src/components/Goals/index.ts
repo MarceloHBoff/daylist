@@ -1,7 +1,7 @@
-import AchievementList from './AchievementList'
 import GoalCard from './GoalCard'
 import GoalForm from './GoalForm'
 import GoalList from './GoalList'
 import GoalSelect from './GoalSelect'
+import GoalTabs from './GoalTabs'
 
-export { AchievementList, GoalCard, GoalForm, GoalList, GoalSelect }
+export { GoalCard, GoalForm, GoalList, GoalSelect, GoalTabs }

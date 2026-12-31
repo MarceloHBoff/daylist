@@ -5,6 +5,7 @@ import { useCallback, useSyncExternalStore } from 'react'
 export type Density = 'comfortable' | 'compact'
 export type Period = 'day' | 'week' | 'month'
 export type ShoppingView = 'grid' | 'list'
+export type GoalsTab = 'goals' | 'achievements'
 
 const DENSITY_KEY = 'daylist:density'
 const PERIOD_KEY = 'daylist:period'
@@ -94,4 +95,11 @@ export function useShoppingView() {
     'grid'
   )
   return [view ?? 'grid', setView] as const
+}
+
+const GOALS_TABS: GoalsTab[] = ['goals', 'achievements']
+
+export function useGoalsTab() {
+  const [tab, setTab] = usePreference('daylist:goals-tab', GOALS_TABS, 'goals')
+  return [tab ?? 'goals', setTab] as const
 }

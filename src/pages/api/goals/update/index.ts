@@ -13,14 +13,22 @@ export default async function handler(
     const userId = await auth(req, res)
 
     const data = JSON.parse(req.body) as Partial<Goal>
-    if (!data.description?.trim()) {
-      throw new RequestError('Description is required', 400)
+    const changes: Partial<Goal> = {}
+
+    if (data.description !== undefined) {
+      if (!data.description.trim()) {
+        throw new RequestError('Description is required', 400)
+      }
+      changes.description = data.description.trim()
+    }
+    if (data.isAchievement !== undefined) {
+      changes.isAchievement = data.isAchievement
     }
 
     const goal = unwrap(
       await supabase
         .from('goals')
-        .update({ description: data.description.trim() })
+        .update(changes)
         .eq('id', data.id)
         .eq('userId', userId)
         .select()
