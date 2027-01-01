@@ -1,9 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 import RequestError from '@/error/requestError'
-import { Ticket } from '@/models/ticket'
 import auth from '@/utils/auth'
-import { createTicket } from '@/utils/query'
+import { createTicketsOnDates } from '@/utils/query'
 import { zonedDate, zonedParts } from '@/utils/timezone'
 
 type Params = {
@@ -51,9 +50,6 @@ export default async function handler(
       tagId
     } = JSON.parse(body) as Params
 
-    const ticket = { description, tagId } as Ticket
-    ticket.userId = userId
-
     const [hh, mm] = time.split(':').map(Number)
     const today = zonedParts(new Date())
     const parseDay = (value?: string) =>
@@ -94,9 +90,7 @@ export default async function handler(
       }
     }
 
-    for (const date of dates) {
-      await createTicket({ ...ticket, date })
-    }
+    await createTicketsOnDates({ userId, description, tagId }, dates)
 
     return res.status(204).send('')
   } catch (e) {

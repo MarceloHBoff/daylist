@@ -3,7 +3,7 @@ import { supabase, unwrap } from '@/lib/supabase'
 import { Goal } from '@/models/goal'
 import { Ticket, TicketType } from '@/models/ticket'
 
-import { parseTicketDate, zonedDayRange } from './timezone'
+import { parseTicketDate, zonedDayRange, zonedParts } from './timezone'
 import { weekGoalName } from './weekGoal'
 
 export async function countTicketsOnDay(userId: string, date: Date) {
@@ -77,6 +77,68 @@ export async function createTicket(data: Ticket) {
   return unwrap<Ticket>(
     await supabase.from('tickets').insert(data).select().single()
   )
+}
+
+const PAGE_SIZE = 1000
+
+const dayKey = (date: Date) => {
+  const { y, m, d } = zonedParts(date)
+  return `${y}-${m}-${d}`
+}
+
+async function countTicketsByDay(userId: string, first: Date, last: Date) {
+  const { gte } = zonedDayRange(first)
+  const { lt } = zonedDayRange(last)
+  const counts = new Map<string, number>()
+
+  for (let from = 0; ; ) {
+    const page = unwrap<{ date: string }[]>(
+      await supabase
+        .from('tickets')
+        .select('date')
+        .eq('userId', userId)
+        .gte('date', gte)
+        .lt('date', lt)
+        .order('id')
+        .range(from, from + PAGE_SIZE - 1)
+    )
+    for (const { date } of page) {
+      const key = dayKey(new Date(date))
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+    if (page.length < PAGE_SIZE) return counts
+    from += page.length
+  }
+}
+
+export async function createTicketsOnDates(
+  data: Pick<Ticket, 'userId' | 'description' | 'tagId'>,
+  dates: Date[]
+) {
+  if (!dates.length) return
+
+  const counts = await countTicketsByDay(
+    data.userId,
+    dates[0],
+    dates[dates.length - 1]
+  )
+
+  const tickets = dates.map(date => {
+    const key = dayKey(date)
+    const order = (counts.get(key) ?? 0) + 1
+    counts.set(key, order)
+    return {
+      userId: data.userId,
+      description: data.description,
+      tagId: data.tagId || null,
+      type: 'task',
+      done: false,
+      date,
+      order
+    }
+  })
+
+  unwrap(await supabase.from('tickets').insert(tickets))
 }
 
 export async function createGoal(
