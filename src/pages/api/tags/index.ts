@@ -16,6 +16,7 @@ export default async function handler(
         .from('tags')
         .select('*, ticket:tickets(*)')
         .eq('userId', userId)
+        .eq('ticket.done', false)
         .order('order')
     )
 
